@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tania Thomas — E-Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=DM+Sans:wght@300;400;500&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #F7F3EE;
+    --warm-white: #FDFAF7;
+    --terracotta: #C4693A;
+    --terracotta-light: #E8927A;
+    --sage: #6B8C6E;
+    --sage-light: #A8C4AA;
+    --charcoal: #2C2C2C;
+    --mid-grey: #6B6B6B;
+    --light-grey: #D4CEC8;
+    --accent-gold: #B8962E;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--charcoal); overflow-x: hidden; }
+
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    padding: 1.2rem 3rem;
+    display: flex; justify-content: space-between; align-items: center;
+    background: rgba(247, 243, 238, 0.92); backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(196, 105, 58, 0.15);
+  }
+  nav .logo { font-family: 'Playfair Display', serif; font-size: 1.1rem; letter-spacing: 0.05em; }
+  nav ul { list-style: none; display: flex; gap: 2.5rem; }
+  nav ul li a { text-decoration: none; font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--mid-grey); transition: color 0.3s; font-weight: 500; }
+  nav ul li a:hover { color: var(--terracotta); }
+
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px; position: relative; overflow: hidden;
+  }
+  .hero::before {
+    content: ''; position: absolute; top: -10%; right: -5%; width: 55%; height: 115%;
+    background: linear-gradient(135deg, var(--sage-light) 0%, var(--sage) 60%, #4a6b4d 100%);
+    clip-path: polygon(15% 0%, 100% 0%, 100% 100%, 0% 100%); opacity: 0.18; z-index: 0;
+  }
+  .hero-text { padding: 6rem 3rem 4rem 5rem; display: flex; flex-direction: column; justify-content: center; position: relative; z-index: 1; }
+  .hero-tag { display: inline-block; font-family: 'DM Mono', monospace; font-size: 0.7rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta); border: 1px solid var(--terracotta); padding: 0.35rem 0.8rem; margin-bottom: 2rem; width: fit-content; }
+  .hero h1 { font-family: 'Playfair Display', serif; font-size: clamp(3rem, 5vw, 5.5rem); line-height: 1.05; font-weight: 400; margin-bottom: 1.5rem; }
+  .hero h1 em { font-style: italic; color: var(--terracotta); }
+  .hero-subtitle { font-size: 1.05rem; color: var(--mid-grey); line-height: 1.7; max-width: 420px; margin-bottom: 2.5rem; font-weight: 300; }
+  .hero-contact { display: flex; flex-direction: column; gap: 0.5rem; }
+  .hero-contact span { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: var(--mid-grey); letter-spacing: 0.05em; }
+  .hero-contact span strong { color: var(--charcoal); font-weight: 500; }
+  .hero-visual { display: flex; align-items: center; justify-content: center; position: relative; z-index: 1; padding: 4rem 4rem 4rem 2rem; }
+  .hero-card { background: var(--warm-white); border: 1px solid var(--light-grey); padding: 2.5rem; max-width: 360px; width: 100%; position: relative; box-shadow: 8px 8px 0px var(--sage-light); }
+  .hero-card::before { content: '"'; font-family: 'Playfair Display', serif; font-size: 8rem; color: var(--terracotta); opacity: 0.1; position: absolute; top: -1.5rem; left: 1rem; line-height: 1; }
+  .hero-card p { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-style: italic; line-height: 1.7; color: var(--charcoal); margin-bottom: 1.5rem; }
+  .focus-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .focus-tag { font-family: 'DM Mono', monospace; font-size: 0.65rem; letter-spacing: 0.1em; text-transform: uppercase; padding: 0.3rem 0.7rem; background: var(--cream); border: 1px solid var(--light-grey); color: var(--mid-grey); }
+
+  section { padding: 6rem 5rem; position: relative; }
+  .section-label { font-family: 'DM Mono', monospace; font-size: 0.68rem; letter-spacing: 0.25em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 1rem; display: flex; align-items: center; gap: 1rem; }
+  .section-label::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: var(--terracotta); opacity: 0.5; }
+  .section-title { font-family: 'Playfair Display', serif; font-size: clamp(2rem, 3.5vw, 3.2rem); font-weight: 400; line-height: 1.2; color: var(--charcoal); margin-bottom: 3rem; }
+
+  .competency-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 0; border: 1px solid var(--light-grey); }
+  .comp-card { padding: 2.5rem; border-right: 1px solid var(--light-grey); border-bottom: 1px solid var(--light-grey); position: relative; transition: background 0.3s; background: var(--warm-white); }
+  .comp-card:hover { background: #f0ebe4; }
+  .comp-number { font-family: 'Playfair Display', serif; font-size: 4rem; color: var(--terracotta); opacity: 0.12; position: absolute; top: 1rem; right: 1.5rem; line-height: 1; font-weight: 700; }
+  .comp-card h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 400; margin-bottom: 0.8rem; color: var(--charcoal); }
+  .comp-card p { font-size: 0.85rem; line-height: 1.7; color: var(--mid-grey); font-weight: 300; }
+  .comp-badge { display: inline-block; margin-top: 1rem; font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); border-bottom: 1px solid var(--sage); padding-bottom: 1px; }
+
+  .experiences-section { background: var(--charcoal); color: var(--cream); }
+  .experiences-section .section-label { color: var(--terracotta-light); }
+  .experiences-section .section-label::after { background: var(--terracotta-light); }
+  .experiences-section .section-title { color: var(--cream); }
+  .exp-timeline { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; }
+  .exp-item { background: var(--charcoal); padding: 2.5rem; border: 1px solid rgba(255,255,255,0.07); transition: background 0.3s; }
+  .exp-item:hover { background: #383838; }
+  .exp-type { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--terracotta-light); margin-bottom: 0.5rem; }
+  .exp-item h3 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; margin-bottom: 0.3rem; color: var(--cream); }
+  .exp-item .org { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-bottom: 0.2rem; }
+  .exp-item .date { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: rgba(255,255,255,0.3); margin-bottom: 1.2rem; letter-spacing: 0.1em; }
+  .exp-item ul { list-style: none; display: flex; flex-direction: column; gap: 0.6rem; }
+  .exp-item ul li { font-size: 0.83rem; line-height: 1.6; color: rgba(255,255,255,0.6); padding-left: 1rem; position: relative; font-weight: 300; }
+  .exp-item ul li::before { content: '→'; position: absolute; left: 0; color: var(--terracotta-light); font-size: 0.7rem; }
+
+  .skills-section { background: var(--warm-white); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1.5fr; gap: 4rem; align-items: start; }
+  .skill-category h4 { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 400; color: var(--charcoal); margin-bottom: 1.5rem; padding-bottom: 0.8rem; border-bottom: 1px solid var(--light-grey); }
+  .skill-item { display: flex; justify-content: space-between; align-items: center; padding: 0.7rem 0; border-bottom: 1px solid rgba(212, 206, 200, 0.4); }
+  .skill-item span { font-size: 0.85rem; color: var(--mid-grey); font-weight: 300; }
+  .skill-bar { width: 100px; height: 3px; background: var(--light-grey); position: relative; }
+  .skill-bar-fill { position: absolute; top: 0; left: 0; height: 100%; background: var(--terracotta); }
+  .evidence-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .evidence-card { background: var(--cream); border: 1px solid var(--light-grey); padding: 1.5rem; transition: transform 0.2s, box-shadow 0.2s; }
+  .evidence-card:hover { transform: translateY(-3px); box-shadow: 0 8px 24px rgba(0,0,0,0.08); }
+  .evidence-card .ev-label { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.15em; text-transform: uppercase; color: var(--sage); margin-bottom: 0.6rem; }
+  .evidence-card h5 { font-family: 'Playfair Display', serif; font-size: 0.95rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.5rem; }
+  .evidence-card p { font-size: 0.78rem; line-height: 1.6; color: var(--mid-grey); font-weight: 300; }
+
+  .philosophy-section { background: linear-gradient(135deg, #f0ebe4 0%, var(--cream) 100%); display: grid; grid-template-columns: 1.2fr 1fr; gap: 5rem; align-items: center; }
+  .philosophy-section .section-label { color: var(--sage); }
+  .philosophy-section .section-label::after { background: var(--sage); }
+  .philosophy-quote { font-family: 'Playfair Display', serif; font-size: clamp(1.3rem, 2.5vw, 2rem); font-style: italic; line-height: 1.6; color: var(--charcoal); margin-bottom: 1.5rem; }
+  .philosophy-body { font-size: 0.9rem; line-height: 1.8; color: var(--mid-grey); font-weight: 300; }
+  .philosophy-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+  .stat-block { padding: 1.8rem; background: var(--warm-white); border: 1px solid var(--light-grey); text-align: center; }
+  .stat-num { font-family: 'Playfair Display', serif; font-size: 2.8rem; color: var(--terracotta); font-weight: 400; line-height: 1; margin-bottom: 0.3rem; }
+  .stat-label { font-size: 0.75rem; color: var(--mid-grey); font-weight: 300; line-height: 1.4; }
+
+  .edu-section { background: var(--cream); }
+  .edu-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+  .edu-card { border: 1px solid var(--light-grey); padding: 2rem; background: var(--warm-white); position: relative; overflow: hidden; }
+  .edu-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--terracotta), var(--sage)); }
+  .edu-level { font-family: 'DM Mono', monospace; font-size: 0.6rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--terracotta); margin-bottom: 0.8rem; }
+  .edu-card h3 { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 400; color: var(--charcoal); margin-bottom: 0.4rem; }
+  .edu-card .edu-inst { font-size: 0.8rem; color: var(--mid-grey); font-weight: 300; margin-bottom: 0.2rem; }
+  .edu-card .edu-date { font-family: 'DM Mono', monospace; font-size: 0.65rem; color: var(--light-grey); letter-spacing: 0.08em; }
+
+  footer { background: var(--charcoal); color: var(--cream); padding: 4rem 5rem; display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center; }
+  footer h2 { font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 400; margin-bottom: 0.5rem; }
+  footer p { font-size: 0.85rem; color: rgba(255,255,255,0.4); font-weight: 300; }
+  footer .contact-list { display: flex; flex-direction: column; gap: 0.8rem; }
+  footer .contact-list a { font-family: 'DM Mono', monospace; font-size: 0.75rem; color: rgba(255,255,255,0.5); text-decoration: none; letter-spacing: 0.05em; transition: color 0.3s; display: flex; align-items: center; gap: 0.8rem; }
+  footer .contact-list a::before { content: '→'; color: var(--terracotta-light); }
+  footer .contact-list a:hover { color: var(--cream); }
+
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+  .hero-text > * { animation: fadeUp 0.7s ease both; }
+  .hero-tag { animation-delay: 0.1s; }
+  .hero h1 { animation-delay: 0.2s; }
+  .hero-subtitle { animation-delay: 0.3s; }
+  .hero-contact { animation-delay: 0.4s; }
+  .hero-card { animation: fadeUp 0.7s 0.35s ease both; }
+
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1.2rem; }
+    .hero { grid-template-columns: 1fr; min-height: auto; padding-top: 100px; }
+    .hero-text { padding: 3rem 2rem 2rem; }
+    .hero-visual { padding: 2rem; }
+    section { padding: 4rem 2rem; }
+    .exp-timeline { grid-template-columns: 1fr; }
+    .skills-grid { grid-template-columns: 1fr; }
+    .evidence-cards { grid-template-columns: 1fr; }
+    .philosophy-section { grid-template-columns: 1fr; }
+    .edu-grid { grid-template-columns: 1fr; }
+    footer { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">Tania Thomas</div>
+  <ul>
+    <li><a href="#competencies">Competencies</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#philosophy">Philosophy</a></li>
+    <li><a href="#education">Education</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-text">
+    <span class="hero-tag">MSc Educational Psychology · E-Portfolio</span>
+    <h1>Tania<br><em>Thomas</em></h1>
+    <p class="hero-subtitle">Focused on Instructional Design, Curriculum Development, and Learning &amp; Development — bridging psychological insight with purposeful, evidence-based educational design.</p>
+    <div class="hero-contact">
+      <span><strong>Email</strong> &nbsp; <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="6410050a0d05100c0b090517140116010d1605240309050d084a070b09">[email&#160;protected]</a></span>
+      <span><strong>Phone</strong> &nbsp; 9113659861</span>
+      <span><strong>Location</strong> &nbsp; S.G. Palya, Bengaluru</span>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <div class="hero-card">
+      <p>"Design is not just what it looks like — it's how learning feels, unfolds, and transforms."</p>
+      <div class="focus-tags">
+        <span class="focus-tag">Instructional Design</span>
+        <span class="focus-tag">Curriculum Development</span>
+        <span class="focus-tag">L&amp;D</span>
+        <span class="focus-tag">Inclusive Ed</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="competencies">
+  <div class="section-label">Core Competencies</div>
+  <h2 class="section-title">Five Areas of<br><em style="font-style:italic;color:var(--terracotta)">Demonstrated Practice</em></h2>
+  <div class="competency-grid">
+
+    <div class="comp-card">
+      <span class="comp-number">01</span>
+      <h3>Diverse Learner Engagement</h3>
+      <p>Supported children from varied demographic, academic, and special needs backgrounds across inclusive school environments, foster care settings, and specialist centres — developing deep sensitivity to individual learning profiles and diverse classroom needs.</p>
+      <span class="comp-badge">Depth of Knowledge ✓</span>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-number">02</span>
+      <h3>Pedagogical Planning &amp; Implementation</h3>
+      <p>Designed and delivered structured instructional content — including visual aids, task breakdowns, flashcards, and ILPs — applying differentiated instruction and play-based learning frameworks aligned with developmental goals and curriculum standards.</p>
+      <span class="comp-badge">Show &amp; Tell ✓</span>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-number">03</span>
+      <h3>Educational Assessment Administration</h3>
+      <p>Maintained detailed student data sheets using prompt-response tracking, documented behavioral milestones, and monitored accuracy and independence levels — building foundational competence in formative and observational assessment practices.</p>
+      <span class="comp-badge">Evidence-Based ✓</span>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-number">04</span>
+      <h3>Evidence-Based Intervention</h3>
+      <p>Applied behavior management strategies, sensory break facilitation, and structured reinforcement schedules drawn from behavioral and cognitive frameworks to support academic achievement and emotional regulation across diverse learner profiles.</p>
+      <span class="comp-badge">Prevention &amp; Intervention ✓</span>
+    </div>
+
+    <div class="comp-card">
+      <span class="comp-number">05</span>
+      <h3>Consultation &amp; Collaboration</h3>
+      <p>Collaborated with special educators and classroom teachers to co-plan instructional approaches, and conducted case-file-informed one-on-one sessions with learners — building multi-stakeholder communication skills central to L&amp;D and curriculum practice.</p>
+      <span class="comp-badge">Consultation Skills ✓</span>
+    </div>
+
+    <div class="comp-card" style="background: linear-gradient(135deg, #f7ede6, var(--warm-white));">
+      <span class="comp-number" style="opacity:0.06">★</span>
+      <h3 style="color:var(--terracotta)">Career Focus</h3>
+      <p>Pursuing a career at the intersection of psychology and design: creating learning experiences that are pedagogically sound, contextually sensitive, and engaging — for schools, NGOs, and corporate L&amp;D environments alike.</p>
+      <div style="margin-top:1rem;">
+        <div class="focus-tags">
+          <span class="focus-tag">Instructional Design</span>
+          <span class="focus-tag">Curriculum Dev</span>
+          <span class="focus-tag">L&amp;D Strategy</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience" class="experiences-section">
+  <div class="section-label">Work &amp; Fieldwork</div>
+  <h2 class="section-title">Field <em style="font-style:italic">Experiences</em></h2>
+  <div class="exp-timeline">
+
+    <div class="exp-item" style="border: 1px solid rgba(196,105,58,0.3); position:relative;">
+      <div style="position:absolute;top:1rem;right:1rem;font-family:'DM Mono',monospace;font-size:0.55rem;letter-spacing:0.15em;text-transform:uppercase;color:var(--terracotta-light);background:rgba(196,105,58,0.1);padding:0.2rem 0.5rem;">Current</div>
+      <div class="exp-type">Internship</div>
+      <h3>Kreedo Early Childhood Solutions</h3>
+      <div class="org">Bengaluru, Karnataka</div>
+      <div class="date">Dec 2025 – Present</div>
+      <ul>
+        <li>Completed 100+ hours of academic content development, instructional design, and assessment creation aligned with curriculum standards</li>
+        <li>Developed high-quality educational content for primary-grade learners, ensuring age-appropriate language, concepts, and learning outcomes</li>
+        <li>Generated AI-based educational images for use in presentations and textbooks, enhancing visual engagement and conceptual clarity</li>
+        <li>Designed comprehensive assessments — FA1, FA2, FA3, FA4, SA1, SA2, and Oral — for Grades 1–3, aligned with learning objectives and assessment guidelines</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-type">Internship</div>
+      <h3>Bethany High School — LEAP Program</h3>
+      <div class="org">Bengaluru, Karnataka</div>
+      <div class="date">Jun 2025 – Jul 2025</div>
+      <ul>
+        <li>Observed and supported inclusive education within LEAP (Learners Enrichment Achievement Program), focusing on student progress monitoring</li>
+        <li>Provided one-on-one academic scaffolding to students falling behind grade-level learning objectives</li>
+        <li>Curated and organized developmentally appropriate learning materials tailored to diverse student needs</li>
+        <li>Stepped into instructional delivery roles during teacher absences, managing student engagement independently</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-type">Community Service</div>
+      <h3>Sanjoe Bhavan — Foster Home</h3>
+      <div class="org">Bengaluru, Karnataka</div>
+      <div class="date">Jul 2024 – Sep 2025</div>
+      <ul>
+        <li>Delivered 30 hours of structured support to 8 children across emotional, social, and educational development domains</li>
+        <li>Conducted case-file-informed one-on-one sessions to understand individual needs and tailor responses</li>
+        <li>Designed and led a group team-building session applying cooperative learning strategies to promote peer bonding</li>
+        <li>Organized an age-appropriate library system to make learning resources easily accessible to all children</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-type">Community Service</div>
+      <h3>Christ Special School</h3>
+      <div class="org">Bengaluru, Karnataka</div>
+      <div class="date">Aug 2023 – Sep 2023</div>
+      <ul>
+        <li>Completed 30 hours supporting special educators with daily routines and classroom learning activities</li>
+        <li>Created visual aids, worksheets, and tailored activity materials aligned with individual developmental needs</li>
+        <li>Conducted structured behavioral observation and developmental milestone documentation</li>
+        <li>Led rhyme and movement sessions to promote motor skills, rhythm, and physical engagement</li>
+      </ul>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-type">Internship</div>
+      <h3>Merint Determination Centre</h3>
+      <div class="org">Dubai, UAE</div>
+      <div class="date">May 2022 – Jun 2022</div>
+      <ul>
+        <li>Completed 175 hours supporting implementation of Individualized Learning Plans (ILPs) across cognitive, emotional, and social development goals</li>
+        <li>Designed flashcards, visual story sequences, and task breakdowns to support differentiated instruction</li>
+        <li>Maintained daily data sheets using prompt-response tracking to monitor student accuracy, independence, and progress</li>
+        <li>Applied behavior management and sensory break facilitation strategies to support positive learning readiness</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="skills" class="skills-section">
+  <div class="section-label">Skills &amp; Evidence</div>
+  <h2 class="section-title">Tools, Methods<br><em style="font-style:italic;color:var(--terracotta)">&amp; Show-and-Tell</em></h2>
+  <div class="skills-grid">
+
+    <div class="skill-category">
+      <h4>Technical &amp; Professional Skills</h4>
+      <div class="skill-item"><span>Microsoft Office (Excel, Word, PPT)</span><div class="skill-bar"><div class="skill-bar-fill" style="width:90%"></div></div></div>
+      <div class="skill-item"><span>Jamovi (Statistical Analysis)</span><div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div></div>
+      <div class="skill-item"><span>Instructional Material Design</span><div class="skill-bar"><div class="skill-bar-fill" style="width:88%"></div></div></div>
+      <div class="skill-item"><span>Curriculum &amp; ILP Planning</span><div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div></div>
+      <div class="skill-item"><span>Behavioral Observation &amp; Documentation</span><div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div></div>
+      <div class="skill-item"><span>Interpersonal &amp; Communication</span><div class="skill-bar"><div class="skill-bar-fill" style="width:92%"></div></div></div>
+      <div class="skill-item"><span>Critical Analysis &amp; Creative Problem-Solving</span><div class="skill-bar"><div class="skill-bar-fill" style="width:87%"></div></div></div>
+    </div>
+
+    <div>
+      <h4 style="font-family:'Playfair Display',serif;font-size:1.2rem;font-weight:400;color:var(--charcoal);margin-bottom:1.5rem;padding-bottom:0.8rem;border-bottom:1px solid var(--light-grey);">Evidence Artifacts</h4>
+      <div class="evidence-cards">
+
+        <div class="evidence-card">
+          <div class="ev-label">Competency 1 — Diverse Learners</div>
+          <h5>ILP Support Documentation</h5>
+          <p>Daily prompt-response data sheets maintained at Merint Centre tracking accuracy, independence, and progress across students with special needs.</p>
+        </div>
+
+        <div class="evidence-card">
+          <div class="ev-label">Competency 2 — Pedagogy</div>
+          <h5>Instructional Material Portfolio</h5>
+          <p>Flashcards, visual story sequences, visual aids, and worksheets designed across multiple field placements using differentiated learning principles.</p>
+        </div>
+
+        <div class="evidence-card">
+          <div class="ev-label">Competency 3 — Assessment</div>
+          <h5>Observation Logs &amp; Milestone Records</h5>
+          <p>Structured behavioral observation reports from Christ Special School documenting classroom engagement, developmental milestones, and student responses.</p>
+        </div>
+
+        <div class="evidence-card">
+          <div class="ev-label">Competency 4 — Intervention</div>
+          <h5>Behavior Management Records</h5>
+          <p>Applied behavior management protocols including sensory breaks and reinforcement strategies at Merint Centre, with outcome documentation.</p>
+        </div>
+
+        <div class="evidence-card">
+          <div class="ev-label">Competency 5 — Consultation</div>
+          <h5>Collaborative Planning Notes</h5>
+          <p>Co-planning records and session notes from collaboration with special educators and teachers across Bethany High School and Christ Special School.</p>
+        </div>
+
+        <div class="evidence-card" style="background: linear-gradient(135deg, #f0f5f0, #fdfaf7); border-color: var(--sage-light);">
+          <div class="ev-label" style="color:var(--sage)">L&amp;D Focus</div>
+          <h5>Group Session Facilitation</h5>
+          <p>Designed and led a team-building group session at Sanjoe Bhavan, demonstrating facilitation skills applicable to L&amp;D contexts and training delivery.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="philosophy" class="philosophy-section">
+  <div>
+    <div class="section-label">Learning Philosophy</div>
+    <p class="philosophy-quote">"Learning is most powerful when it is designed — not just delivered."</p>
+    <p class="philosophy-body">
+      My practice is rooted in the belief that educational psychology and instructional design are inseparable. Every learner brings a distinct profile of cognitive, emotional, and social strengths; effective curriculum design begins with understanding that profile deeply. Across diverse field placements — from special schools to foster homes, from Dubai to Bengaluru — I have learned that the most impactful learning experiences are those built with intentionality, empathy, and evidence.
+      <br><br>
+      As I advance through my MSc in Educational Psychology, I am translating these insights toward building structured, scalable L&amp;D frameworks: curricula that account for neurodiversity, instructional designs that scaffold without patronising, and assessments that illuminate rather than merely measure.
+    </p>
+  </div>
+  <div class="philosophy-stats">
+    <div class="stat-block"><div class="stat-num">335+</div><div class="stat-label">Internship &amp; Service Hours</div></div>
+    <div class="stat-block"><div class="stat-num">5</div><div class="stat-label">Field Placement Sites</div></div>
+    <div class="stat-block"><div class="stat-num">3</div><div class="stat-label">Countries of Experience</div></div>
+    <div class="stat-block"><div class="stat-num">5</div><div class="stat-label">Core Competencies Evidenced</div></div>
+  </div>
+</section>
+
+<section id="education" class="edu-section">
+  <div class="section-label">Academic Background</div>
+  <h2 class="section-title"><em style="font-style:italic;color:var(--terracotta)">Education</em></h2>
+  <div class="edu-grid">
+    <div class="edu-card">
+      <div class="edu-level">Postgraduate</div>
+      <h3>MSc Educational Psychology</h3>
+      <div class="edu-inst">Christ (Deemed to be University), Bengaluru</div>
+      <div class="edu-date">Graduating May 2026</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-level">Undergraduate</div>
+      <h3>BA Psychology, Sociology &amp; English</h3>
+      <div class="edu-inst">Christ (Deemed to be University), Bengaluru</div>
+      <div class="edu-date">Graduated Jun 2024</div>
+    </div>
+    <div class="edu-card">
+      <div class="edu-level">High School</div>
+      <h3>Humanities — Psychology, Fashion Studies, Marketing, Home Science</h3>
+      <div class="edu-inst">Our Own English High School, Al Warqaa, Dubai, UAE</div>
+      <div class="edu-date">Graduated Mar 2021</div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div>
+    <h2>Let's Connect</h2>
+    <p>MSc Educational Psychology · Christ University, Bengaluru<br>Open to opportunities in Instructional Design, Curriculum Development &amp; L&amp;D</p>
+  </div>
+  <div class="contact-list">
+    <a href="/cdn-cgi/l/email-protection#e79386898e86938f888a8694978295828e9586a7808a868e8bc984888a"><span class="__cf_email__" data-cfemail="6c180d02050d180403
